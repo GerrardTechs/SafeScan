@@ -9,6 +9,7 @@ import Summary from "@/components/Summary";
 import UnlockPanel from "@/components/UnlockPanel";
 import FindingItem from "@/components/FindingItem";
 import HelpBanner from "@/components/HelpBanner";
+import Image from "next/image";
 
 const MODULE_SECTIONS: { key: keyof Scan["results"]; title: string }[] = [
   { key: "headers", title: "Security Headers" },
@@ -53,9 +54,14 @@ export default function ScanResultPage() {
       {/* Top Minimal Navbar */}
       <header className="mx-auto flex max-w-4xl items-center justify-between px-6 py-7">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-white/30 text-xs font-bold group-hover:border-white transition">
-            S
-          </span>
+        <Image
+    src="/logo.png"
+    alt="SafeScan"
+    width={30}
+    height={30}
+    priority
+    className="h-7 w-7 rounded-md object-contain"
+  />
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-white/90">
             SafeScan
           </span>

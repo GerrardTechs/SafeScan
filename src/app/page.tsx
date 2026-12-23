@@ -1,5 +1,6 @@
 import CosmicBackground from "@/components/CosmicBackground";
 import ScanForm from "@/components/ScanForm";
+import Image from "next/image";
 
 const MODULES = [
   {
@@ -35,13 +36,18 @@ export default function HomePage() {
         <header className="flex items-center justify-between">
           {/* Logo Geometris Kiri */}
           <a href="#" className="flex items-center gap-2.5 group">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md border border-white/30 text-xs font-bold tracking-tighter group-hover:border-white transition">
-              S
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-white/90">
-              SafeScan
-            </span>
-          </a>
+  <Image
+    src="/logo.png"
+    alt="SafeScan"
+    width={30}
+    height={30}
+    priority
+    className="h-7 w-7 rounded-md object-contain"
+  />
+  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-white/90">
+    SafeScan
+  </span>
+</a>
 
           {/* Nav Links Tengah */}
           <nav className="hidden md:flex items-center gap-8 text-[11px] font-medium uppercase tracking-[0.2em] text-slate-400">
