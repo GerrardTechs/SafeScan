@@ -1,3 +1,10 @@
+export type ModuleKey =
+  | "headers"
+  | "ssl"
+  | "dns"
+  | "exposedFiles"
+  | "webHygiene";
+
 export interface Finding {
   type?: string;
   severity: "critical" | "high" | "medium" | "low" | "info" | string;
@@ -23,13 +30,7 @@ export interface Scan {
   isUnlocked: boolean;
   paymentStatus?: string;
   scannedAt?: string;
-  results: {
-    headers?: ModuleResult;
-    ssl?: ModuleResult;
-    dns?: ModuleResult;
-    exposedFiles?: ModuleResult;
-    webHygiene?: ModuleResult;
-  };
+  results: Partial<Record<ModuleKey, ModuleResult>>;
 }
 
 export interface Payment {
@@ -39,11 +40,4 @@ export interface Payment {
   bypassed?: boolean;
   isUnlocked?: boolean;
   message?: string;
-}
-declare global {
-  interface Window {
-    snap?: { pay: (token: string, callbacks: {
-      onSuccess?: () => void; onPending?: () => void; onError?: () => void; onClose?: () => void;
-    }) => void };
-  }
 }
