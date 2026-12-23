@@ -41,3 +41,19 @@ export interface Payment {
   isUnlocked?: boolean;
   message?: string;
 }
+
+declare global {
+  interface Window {
+    snap?: {
+      pay: (
+        snapToken: string,
+        callbacks?: {
+          onSuccess?: (result?: unknown) => void;
+          onPending?: (result?: unknown) => void;
+          onError?: (result?: unknown) => void;
+          onClose?: () => void;
+        }
+      ) => void;
+    };
+  }
+}
